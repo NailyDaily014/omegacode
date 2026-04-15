@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NLP решения | Omegacode</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --accent: #4895ef;
+            --accent-dark: #3a0ca3;
+            --dark: #14213d;
+            --darker: #0d1321;
+            --light: #f8f9fa;
+            --light-gray: #e9ecef;
+            --gray: #6c757d;
+            --success: #4cc9f0;
+            --warning: #f72585;
+            --gradient-primary: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
+            --gradient-secondary: linear-gradient(135deg, #4cc9f0 0%, #4361ee 100%);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            --shadow-hover: 0 15px 35px rgba(0, 0, 0, 0.2);
+            --border-radius: 12px;
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: var(--darker);
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+            color: white;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3.5rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+        
+        h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+        
+        p {
+            margin-bottom: 1rem;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .section {
+            padding: 100px 0;
+            position: relative;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+        
+        .section-title h2 {
+            display: block;
+            margin: 0 auto 20px;
+        }
+        
+        .section-title p {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.7);
+            max-width: 700px;
+            margin: 25px auto 0;
+        }
+        
+        /* Canvas Background */
+        .canvas-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+        
+        #c {
+            position: absolute;
+            top: -20%;
+            left: -20%;
+            width: 140%;
+            height: 140%;
+            display: block;
+            filter: blur(4px);
+            transform: scale(1.2);
+        }
+        
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(13, 19, 33, 0.7);
+            z-index: 1;
+        }
+        
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 0;
+            transition: var(--transition);
+            background: rgba(13, 19, 33, 0.9);
+            backdrop-filter: blur(10px);
+        }
+        
+        header.scrolled {
+            background: rgba(13, 19, 33, 0.95);
+            box-shadow: var(--shadow);
+            padding: 12px 0;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-family: 'Inter', sans-serif;
+            font-weight: 800;
+            font-size: 1.8rem;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            margin-right: 10px;
+            font-size: 2rem;
+        }
+        
+        .logo span {
+            color: white;
+        }
+        
+        .logo-accent {
+            color: var(--accent);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 35px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            font-size: 1.05rem;
+            transition: var(--transition);
+            position: relative;
+            padding: 5px 0;
+        }
+        
+        nav ul li a:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+        
+        nav ul li a:hover:after,
+        nav ul li a.active:after {
+            width: 100%;
+        }
+        
+        nav ul li a:hover,
+        nav ul li a.active {
+            color: var(--primary);
+        }
+        
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: white;
+            cursor: pointer;
+        }
+        
+        /* Hero */
+        .hero {
+            padding-top: 180px;
+            padding-bottom: 80px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            color: white;
+            font-size: 3.8rem;
+            margin-bottom: 25px;
+            background: linear-gradient(135deg, #fff, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 35px;
+            color: rgba(255, 255, 255, 0.85);
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--accent-dark);
+            z-index: -1;
+            transition: var(--transition);
+            transform: scaleX(0);
+            transform-origin: left;
+        }
+        
+        .btn:hover::after {
+            transform: scaleX(1);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+        
+        .btn-secondary::after {
+            background: var(--primary);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        /* Cards */
+        .cards-section {
+            background: transparent;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .feature-card {
+            background: rgba(20, 30, 45, 0.85);
+            backdrop-filter: blur(12px);
+            border-radius: var(--border-radius);
+            padding: 28px 25px;
+            transition: var(--transition);
+            border: 1px solid rgba(67, 97, 238, 0.3);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            background: rgba(20, 30, 45, 0.95);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            color: white;
+            margin-bottom: 12px;
+            font-size: 1.35rem;
+        }
+        
+        .feature-card p {
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 0;
+            flex: 1;
+        }
+        
+        /* Applications */
+        .apps-section {
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(5px);
+            position: relative;
+            z-index: 10;
+        }
+        
+        .apps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .app-card {
+            background: rgba(20, 30, 45, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid rgba(67, 97, 238, 0.2);
+        }
+        
+        .app-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+        
+        .app-card i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .app-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+        
+        .app-card p {
+            font-size: 0.9rem;
+        }
+        
+        /* Tech stack */
+        .tech-section {
+            background: transparent;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 25px;
+            text-align: center;
+        }
+        
+        .tech-item {
+            padding: 25px 20px;
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(8px);
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+        }
+        
+        .tech-item:hover {
+            transform: translateY(-5px);
+            background: rgba(67, 97, 238, 0.3);
+        }
+        
+        .tech-item i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+        
+        .tech-item h4 {
+            color: white;
+            font-size: 1.1rem;
+        }
+        
+        /* Footer */
+        footer {
+            background: rgba(10, 14, 23, 0.95);
+            backdrop-filter: blur(10px);
+            color: rgba(255, 255, 255, 0.7);
+            padding: 60px 0 20px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 35px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-col h3 {
+            color: white;
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: var(--transition);
+            display: block;
+            padding: 4px 0;
+            font-size: 0.9rem;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent);
+            transform: translateX(5px);
+        }
+        
+        .footer-about p {
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 12px;
+            margin-top: 15px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+        
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary);
+            text-decoration: none;
+            margin-bottom: 30px;
+            transition: var(--transition);
+        }
+        
+        .back-link:hover {
+            color: var(--accent);
+            transform: translateX(-5px);
+        }
+        
+        .animate {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+        
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 992px) {
+            h1 { font-size: 3rem; }
+            h2 { font-size: 2.25rem; }
+            .hero h1 { font-size: 3rem; }
+        }
+        
+        @media (max-width: 768px) {
+            .hamburger { display: block; }
+            nav ul {
+                position: fixed;
+                top: 80px;
+                right: -100%;
+                width: 80%;
+                height: calc(100vh - 80px);
+                background: var(--darker);
+                flex-direction: column;
+                align-items: center;
+                padding-top: 40px;
+                transition: var(--transition);
+                z-index: 999;
+            }
+            nav ul.active { right: 0; }
+            nav ul li { margin: 15px 0; }
+            .hero { padding-top: 150px; }
+            .hero-buttons { flex-wrap: wrap; }
+            .section { padding: 60px 0; }
+        }
+        
+        @media (max-width: 480px) {
+            h1 { font-size: 2.5rem; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero p { font-size: 1.1rem; }
+            .btn { padding: 12px 25px; font-size: 0.95rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="canvas-wrapper">
+    <canvas id="c"></canvas>
+</div>
+<div class="overlay"></div>
+
+<header>
+    <div class="container header-container">
+        <a href="index.html" class="logo">
+            <i class="fas fa-comments logo-icon"></i>
+            Omega<span class="logo-accent">Code</span>
+        </a>
+        <button class="hamburger">
+            <i class="fas fa-bars"></i>
+        </button>
+        <nav>
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="index.html#services">Услуги</a></li>
+                <li><a href="index.html#solutions">Решения</a></li>
+                <li><a href="index.html#about">О нас</a></li>
+                <li><a href="index.html#contact">Контакты</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content animate">
+                <a href="index.html" class="back-link">
+                    <i class="fas fa-arrow-left"></i> Назад на главную
+                </a>
+                <h1>NLP решения</h1>
+                <p>Обучаем компьютеры понимать, интерпретировать и генерировать человеческий язык. От чат-ботов до анализа тональности — превращаем текст в ценность.</p>
+                <div class="hero-buttons">
+                    <a href="index.html#contact" class="btn">Начать проект</a>
+                    <a href="#features" class="btn btn-secondary">Узнать больше</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section cards-section" id="features">
+        <div class="container">
+            <div class="section-title animate">
+                <h2>Наши возможности</h2>
+                <p>Полный спектр NLP-решений для работы с текстом и речью</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card animate">
+                    <div class="feature-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>Чат-боты и виртуальные ассистенты</h3>
+                    <p>Интеллектуальные диалоговые системы для автоматизации поддержки, продаж и консультаций. Работают 24/7, понимают контекст и обучаются на диалогах.</p>
+                </div>
+                <div class="feature-card animate delay-1">
+                    <div class="feature-icon">
+                        <i class="fas fa-smile"></i>
+                    </div>
+                    <h3>Анализ тональности</h3>
+                    <p>Определение эмоциональной окраски текстов: отзывов, постов в соцсетях, обращений. Мониторинг репутации и обратной связи в реальном времени.</p>
+                </div>
+                <div class="feature-card animate delay-2">
+                    <div class="feature-icon">
+                        <i class="fas fa-language"></i>
+                    </div>
+                    <h3>Машинный перевод</h3>
+                    <p>Автоматический перевод текстов между языками с сохранением смысла и стиля. Локализация контента для международных рынков.</p>
+                </div>
+                <div class="feature-card animate delay-3">
+                    <div class="feature-icon">
+                        <i class="fas fa-tag"></i>
+                    </div>
+                    <h3>Извлечение сущностей (NER)</h3>
+                    <p>Автоматическое выделение имен, дат, организаций, адресов и других ключевых сущностей из неструктурированного текста.</p>
+                </div>
+                <div class="feature-card animate delay-4">
+                    <div class="feature-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h3>Классификация текстов</h3>
+                    <p>Автоматическая категоризация документов, писем, обращений по темам. Сортировка контента и маршрутизация запросов.</p>
+                </div>
+                <div class="feature-card animate">
+                    <div class="feature-icon">
+                        <i class="fas fa-microphone-alt"></i>
+                    </div>
+                    <h3>Распознавание и синтез речи</h3>
+                    <p>Преобразование речи в текст и текста в речь. Голосовые интерфейсы, транскрибация звонков, озвучивание контента.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section apps-section">
+        <div class="container">
+            <div class="section-title animate">
+                <h2>Области применения</h2>
+                <p>Где NLP меняет правила игры</p>
+            </div>
+            <div class="apps-grid">
+                <div class="app-card animate">
+                    <i class="fas fa-headset"></i>
+                    <h4>Клиентский сервис</h4>
+                    <p>Автоматизация поддержки, чат-боты на сайтах, анализ обращений, умные голосовые помощники в колл-центрах.</p>
+                </div>
+                <div class="app-card animate delay-1">
+                    <i class="fas fa-chart-line"></i>
+                    <h4>Маркетинг и PR</h4>
+                    <p>Мониторинг упоминаний бренда, анализ отзывов, оценка репутации, выявление инфоповодов и трендов.</p>
+                </div>
+                <div class="app-card animate delay-2">
+                    <i class="fas fa-gavel"></i>
+                    <h4>Юриспруденция</h4>
+                    <p>Автоматический анализ контрактов, поиск по документам, извлечение ключевых условий, проверка соответствия нормам.</p>
+                </div>
+                <div class="app-card animate delay-3">
+                    <i class="fas fa-chalkboard-user"></i>
+                    <h4>Образование</h4>
+                    <p>Автоматическая проверка сочинений, анализ ответов студентов, генерация учебных материалов, языковые тренажеры.</p>
+                </div>
+                <div class="app-card animate delay-4">
+                    <i class="fas fa-search"></i>
+                    <h4>Поиск и рекомендации</h4>
+                    <p>Семантический поиск, автодополнение, исправление опечаток, релевантные рекомендации контента и товаров.</p>
+                </div>
+                <div class="app-card animate">
+                    <i class="fas fa-chart-pie"></i>
+                    <h4>Финансы и страхование</h4>
+                    <p>Анализ финансовых отчетов, обработка заявок, выявление мошенничества в текстовых обращениях, автоматизация андеррайтинга.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section tech-section">
+        <div class="container">
+            <div class="section-title animate">
+                <h2>Технологии</h2>
+                <p>Используем передовые инструменты NLP</p>
+            </div>
+            <div class="tech-grid">
+                <div class="tech-item animate">
+                    <i class="fas fa-language"></i>
+                    <h4>BERT</h4>
+                </div>
+                <div class="tech-item animate delay-1">
+                    <i class="fas fa-comment-dots"></i>
+                    <h4>GPT</h4>
+                </div>
+                <div class="tech-item animate delay-2">
+                    <i class="fas fa-fire"></i>
+                    <h4>PyTorch</h4>
+                </div>
+                <div class="tech-item animate delay-3">
+                    <i class="fas fa-brain"></i>
+                    <h4>TensorFlow</h4>
+                </div>
+                <div class="tech-item animate delay-4">
+                    <i class="fas fa-spider"></i>
+                    <h4>spaCy</h4>
+                </div>
+                <div class="tech-item animate">
+                    <i class="fas fa-heart"></i>
+                    <h4>Hugging Face</h4>
+                </div>
+                <div class="tech-item animate delay-1">
+                    <i class="fas fa-database"></i>
+                    <h4>NLTK</h4>
+                </div>
+                <div class="tech-item animate delay-2">
+                    <i class="fas fa-microphone"></i>
+                    <h4>Whisper</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col footer-about">
+                <h3>Omegacode</h3>
+                <p>Мы создаем инновационные решения в области искусственного интеллекта, компьютерного зрения и машинного обучения.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fab fa-telegram"></i></a>
+                    <a href="#"><i class="fab fa-vk"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Услуги</h3>
+                <ul class="footer-links">
+                    <li><a href="ai.html">Искусственный интеллект</a></li>
+                    <li><a href="computer-vision.html">Компьютерное зрение</a></li>
+                    <li><a href="machine-learning.html">Машинное обучение</a></li>
+                    <li><a href="nlp.html">NLP решения</a></li>
+                    <li><a href="analytics.html">Аналитика данных</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Решения</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Промышленность</a></li>
+                    <li><a href="#">Ритейл и торговля</a></li>
+                    <li><a href="#">Медицина</a></li>
+                    <li><a href="#">Финансы</a></li>
+                    <li><a href="#">Безопасность</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Компания</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html#about">О нас</a></li>
+                    <li><a href="#">Кейсы</a></li>
+                    <li><a href="index.html#contact">Контакты</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 Omegacode. Все права защищены. Разработка NLP-решений.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // ==================== НЕЙРОННАЯ АНИМАЦИЯ ====================
+    (function() {
+        var c = document.getElementById('c'),
+            w = c.width = window.innerWidth,
+            h = c.height = window.innerHeight,
+            ctx = c.getContext('2d'),
+            
+            opts = {
+                range: 250,
+                baseConnections: 4,
+                addedConnections: 6,
+                baseSize: 6,
+                minSize: 1,
+                dataToConnectionSize: .4,
+                sizeMultiplier: .7,
+                allowedDist: 50,
+                baseDist: 50,
+                addedDist: 40,
+                connectionAttempts: 120,
+                
+                dataToConnections: 1,
+                baseSpeed: .04,
+                addedSpeed: .05,
+                baseGlowSpeed: .4,
+                addedGlowSpeed: .4,
+                
+                rotVelX: .002,
+                rotVelY: .0015,
+                
+                repaintColor: '#0d1321',
+                connectionColor: 'hsla(200,70%,light%,alp)',
+                rootColor: 'hsla(0,70%,light%,alp)',
+                endColor: 'hsla(160,30%,light%,alp)',
+                dataColor: 'hsla(200,80%,light%,alp)',
+                
+                wireframeWidth: 0.2,
+                wireframeColor: '#4361ee',
+                
+                depth: 300,
+                focalLength: 280,
+                vanishPoint: { x: w / 2, y: h / 2 }
+            },
+            
+            squareRange = opts.range * opts.range,
+            squareAllowed = opts.allowedDist * opts.allowedDist,
+            mostDistant = opts.depth + opts.range,
+            sinX = sinY = 0,
+            cosX = cosY = 0,
+            
+            connections = [],
+            toDevelop = [],
+            data = [],
+            all = [],
+            tick = 0,
+            
+            animating = false,
+            
+            Tau = Math.PI * 2;
+        
+        function Connection(x, y, z, size) {
+            this.x = x;
+            this.y = y;
+            this.z = z;
+            this.size = size;
+            this.screen = {};
+            this.links = [];
+            this.isEnd = false;
+            this.glowSpeed = opts.baseGlowSpeed + opts.addedGlowSpeed * Math.random();
+        }
+        
+        Connection.prototype.link = function() {
+            if (this.size < opts.minSize) return this.isEnd = true;
+            
+            var links = [],
+                connectionsNum = opts.baseConnections + Math.random() * opts.addedConnections | 0,
+                attempt = opts.connectionAttempts,
+                alpha, beta, len,
+                cosA, sinA, cosB, sinB,
+                pos = {},
+                passedExisting, passedBuffered;
+            
+            while (links.length < connectionsNum && --attempt > 0) {
+                alpha = Math.random() * Math.PI;
+                beta = Math.random() * Tau;
+                len = opts.baseDist + opts.addedDist * Math.random();
+                
+                cosA = Math.cos(alpha);
+                sinA = Math.sin(alpha);
+                cosB = Math.cos(beta);
+                sinB = Math.sin(beta);
+                
+                pos.x = this.x + len * cosA * sinB;
+                pos.y = this.y + len * sinA * sinB;
+                pos.z = this.z + len * cosB;
+                
+                if (pos.x * pos.x + pos.y * pos.y + pos.z * pos.z < squareRange) {
+                    passedExisting = true;
+                    passedBuffered = true;
+                    
+                    for (var i = 0; i < connections.length; ++i)
+                        if (squareDist(pos, connections[i]) < squareAllowed)
+                            passedExisting = false;
+                    
+                    if (passedExisting)
+                        for (var i = 0; i < links.length; ++i)
+                            if (squareDist(pos, links[i]) < squareAllowed)
+                                passedBuffered = false;
+                    
+                    if (passedExisting && passedBuffered)
+                        links.push({ x: pos.x, y: pos.y, z: pos.z });
+                }
+            }
+            
+            if (links.length === 0) {
+                this.isEnd = true;
+            } else {
+                for (var i = 0; i < links.length; ++i) {
+                    var pos = links[i],
+                        connection = new Connection(pos.x, pos.y, pos.z, this.size * opts.sizeMultiplier);
+                    this.links[i] = connection;
+                    all.push(connection);
+                    connections.push(connection);
+                }
+                for (var i = 0; i < this.links.length; ++i)
+                    toDevelop.push(this.links[i]);
+            }
+        };
+        
+        Connection.prototype.step = function() {
+            this.setScreen();
+            this.screen.color = (this.isEnd ? opts.endColor : opts.connectionColor)
+                .replace('light', 30 + ((tick * this.glowSpeed) % 30))
+                .replace('alp', .2 + (1 - this.screen.z / mostDistant) * .8);
+            
+            for (var i = 0; i < this.links.length; ++i) {
+                ctx.moveTo(this.screen.x, this.screen.y);
+                ctx.lineTo(this.links[i].screen.x, this.links[i].screen.y);
+            }
+        };
+        
+        Connection.rootStep = function() {
+            this.setScreen();
+            this.screen.color = opts.rootColor
+                .replace('light', 30 + ((tick * this.glowSpeed) % 30))
+                .replace('alp', (1 - this.screen.z / mostDistant) * .8);
+            
+            for (var i = 0; i < this.links.length; ++i) {
+                ctx.moveTo(this.screen.x, this.screen.y);
+                ctx.lineTo(this.links[i].screen.x, this.links[i].screen.y);
+            }
+        };
+        
+        Connection.prototype.draw = function() {
+            ctx.fillStyle = this.screen.color;
+            ctx.beginPath();
+            ctx.arc(this.screen.x, this.screen.y, this.screen.scale * this.size, 0, Tau);
+            ctx.fill();
+        };
+        
+        function Data(connection) {
+            this.glowSpeed = opts.baseGlowSpeed + opts.addedGlowSpeed * Math.random();
+            this.speed = opts.baseSpeed + opts.addedSpeed * Math.random();
+            this.screen = {};
+            this.setConnection(connection);
+        }
+        
+        Data.prototype.reset = function() {
+            this.setConnection(connections[0]);
+            this.ended = 2;
+        };
+        
+        Data.prototype.step = function() {
+            this.proportion += this.speed;
+            
+            if (this.proportion < 1) {
+                this.x = this.ox + this.dx * this.proportion;
+                this.y = this.oy + this.dy * this.proportion;
+                this.z = this.oz + this.dz * this.proportion;
+                this.size = (this.os + this.ds * this.proportion) * opts.dataToConnectionSize;
+            } else {
+                this.setConnection(this.nextConnection);
+            }
+            
+            this.screen.lastX = this.screen.x;
+            this.screen.lastY = this.screen.y;
+            this.setScreen();
+            this.screen.color = opts.dataColor
+                .replace('light', 40 + ((tick * this.glowSpeed) % 50))
+                .replace('alp', .2 + (1 - this.screen.z / mostDistant) * .6);
+        };
+        
+        Data.prototype.draw = function() {
+            if (this.ended) return --this.ended;
+            
+            ctx.beginPath();
+            ctx.strokeStyle = this.screen.color;
+            ctx.lineWidth = this.size * this.screen.scale;
+            ctx.moveTo(this.screen.lastX, this.screen.lastY);
+            ctx.lineTo(this.screen.x, this.screen.y);
+            ctx.stroke();
+        };
+        
+        Data.prototype.setConnection = function(connection) {
+            if (connection.isEnd) {
+                this.reset();
+            } else {
+                this.connection = connection;
+                this.nextConnection = connection.links[connection.links.length * Math.random() | 0];
+                
+                this.ox = connection.x;
+                this.oy = connection.y;
+                this.oz = connection.z;
+                this.os = connection.size;
+                
+                this.nx = this.nextConnection.x;
+                this.ny = this.nextConnection.y;
+                this.nz = this.nextConnection.z;
+                this.ns = this.nextConnection.size;
+                
+                this.dx = this.nx - this.ox;
+                this.dy = this.ny - this.oy;
+                this.dz = this.nz - this.oz;
+                this.ds = this.ns - this.os;
+                
+                this.proportion = 0;
+            }
+        };
+        
+        Connection.prototype.setScreen = Data.prototype.setScreen = function() {
+            var x = this.x,
+                y = this.y,
+                z = this.z;
+            
+            var Y = y;
+            y = y * cosX - z * sinX;
+            z = z * cosX + Y * sinX;
+            
+            var Z = z;
+            z = z * cosY - x * sinY;
+            x = x * cosY + Z * sinY;
+            
+            this.screen.z = z;
+            z += opts.depth;
+            
+            this.screen.scale = opts.focalLength / z;
+            this.screen.x = opts.vanishPoint.x + x * this.screen.scale;
+            this.screen.y = opts.vanishPoint.y + y * this.screen.scale;
+        };
+        
+        function squareDist(a, b) {
+            var x = b.x - a.x,
+                y = b.y - a.y,
+                z = b.z - a.z;
+            return x * x + y * y + z * z;
+        }
+        
+        function init() {
+            connections.length = 0;
+            data.length = 0;
+            all.length = 0;
+            toDevelop.length = 0;
+            
+            var connection = new Connection(0, 0, 0, opts.baseSize);
+            connection.step = Connection.rootStep;
+            connections.push(connection);
+            all.push(connection);
+            connection.link();
+            
+            while (toDevelop.length > 0) {
+                toDevelop[0].link();
+                toDevelop.shift();
+            }
+            
+            if (!animating) {
+                animating = true;
+                anim();
+            }
+        }
+        
+        function anim() {
+            requestAnimationFrame(anim);
+            
+            ctx.globalCompositeOperation = 'source-over';
+            ctx.fillStyle = opts.repaintColor;
+            ctx.fillRect(0, 0, w, h);
+            
+            ++tick;
+            
+            var rotX = tick * opts.rotVelX,
+                rotY = tick * opts.rotVelY;
+            
+            cosX = Math.cos(rotX);
+            sinX = Math.sin(rotX);
+            cosY = Math.cos(rotY);
+            sinY = Math.sin(rotY);
+            
+            if (data.length < connections.length * opts.dataToConnections) {
+                var datum = new Data(connections[0]);
+                data.push(datum);
+                all.push(datum);
+            }
+            
+            ctx.globalCompositeOperation = 'lighter';
+            ctx.beginPath();
+            ctx.lineWidth = opts.wireframeWidth;
+            ctx.strokeStyle = opts.wireframeColor;
+            all.map(function(item) { item.step(); });
+            ctx.stroke();
+            
+            ctx.globalCompositeOperation = 'source-over';
+            all.sort(function(a, b) { return b.screen.z - a.screen.z; });
+            all.map(function(item) { item.draw(); });
+        }
+        
+        window.addEventListener('resize', function() {
+            opts.vanishPoint.x = (w = c.width = window.innerWidth) / 2;
+            opts.vanishPoint.y = (h = c.height = window.innerHeight) / 2;
+            ctx.fillRect(0, 0, w, h);
+        });
+        
+        init();
+    })();
+    
+    // Header scroll
+    window.addEventListener('scroll', function() {
+        const header = document.querySelector('header');
+        if (window.scrollY > 100) {
+            header.classList.add('scrolled');
+        } else {
+            header.classList.remove('scrolled');
+        }
+    });
+    
+    // Mobile menu
+    const hamburger = document.querySelector('.hamburger');
+    const navMenu = document.querySelector('nav ul');
+    
+    if (hamburger) {
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            hamburger.innerHTML = navMenu.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+    }
+    
+    document.querySelectorAll('nav ul li a').forEach(link => {
+        link.addEventListener('click', () => {
+            navMenu.classList.remove('active');
+            if (hamburger) hamburger.innerHTML = '<i class="fas fa-bars"></i>';
+        });
+    });
+    
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href');
+            if (targetId === '#') return;
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+    
+    // Animation on scroll
+    const animateElements = document.querySelectorAll('.animate');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = 1;
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, { threshold: 0.1 });
+    
+    animateElements.forEach(element => {
+        element.style.opacity = 0;
+        element.style.transform = 'translateY(20px)';
+        element.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        observer.observe(element);
+    });
+</script>
+</body>
+</html>

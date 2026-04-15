@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Omegacode | Разработка ИИ решений, компьютерное зрение и машинное обучение</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --accent: #4895ef;
+            --accent-dark: #3a0ca3;
+            --dark: #14213d;
+            --darker: #0d1321;
+            --light: #f8f9fa;
+            --light-gray: #e9ecef;
+            --gray: #6c757d;
+            --success: #4cc9f0;
+            --warning: #f72585;
+            --gradient-primary: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
+            --gradient-secondary: linear-gradient(135deg, #4cc9f0 0%, #4361ee 100%);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            --shadow-hover: 0 15px 35px rgba(0, 0, 0, 0.2);
+            --border-radius: 12px;
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #fff;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3.5rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+        
+        h3 {
+            font-size: 1.75rem;
+            margin-bottom: 1.25rem;
+        }
+        
+        p {
+            margin-bottom: 1.5rem;
+            color: #444;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .section {
+            padding: 100px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+        
+        .section-title h2 {
+            display: block;
+            margin: 0 auto 20px;
+        }
+        
+        .section-title p {
+            font-size: 1.25rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 25px auto 0;
+        }
+        
+        /* Header Styles */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 0;
+            transition: var(--transition);
+        }
+        
+        header.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: var(--shadow);
+            padding: 12px 0;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-family: 'Inter', sans-serif;
+            font-weight: 800;
+            font-size: 1.8rem;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            margin-right: 10px;
+            font-size: 2rem;
+        }
+        
+        .logo span {
+            color: var(--dark);
+        }
+        
+        .logo-accent {
+            color: var(--accent);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 35px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 1.05rem;
+            transition: var(--transition);
+            position: relative;
+            padding: 5px 0;
+        }
+        
+        nav ul li a:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+        
+        nav ul li a:hover:after,
+        nav ul li a.active:after {
+            width: 100%;
+        }
+        
+        nav ul li a:hover,
+        nav ul li a.active {
+            color: var(--primary);
+        }
+        
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--dark);
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: var(--darker);
+            color: white;
+            padding-top: 180px;
+            padding-bottom: 100px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 30%, rgba(67, 97, 238, 0.15) 0%, rgba(13, 19, 33, 0) 40%), 
+                        radial-gradient(circle at 80% 70%, rgba(72, 149, 239, 0.15) 0%, rgba(13, 19, 33, 0) 40%);
+            z-index: 1;
+        }
+        
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 800px;
+            height: 800px;
+            border-radius: 50%;
+            background: rgba(67, 97, 238, 0.08);
+            z-index: 0;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 650px;
+        }
+        
+        .hero h1 {
+            color: white;
+            font-size: 4rem;
+            margin-bottom: 25px;
+            background: linear-gradient(to right, #fff, #e0e7ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 1.35rem;
+            margin-bottom: 35px;
+            color: rgba(255, 255, 255, 0.85);
+            max-width: 600px;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--accent-dark);
+            z-index: -1;
+            transition: var(--transition);
+            transform: scaleX(0);
+            transform-origin: left;
+        }
+        
+        .btn:hover::after {
+            transform: scaleX(1);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+        
+        .btn-secondary::after {
+            background: var(--primary);
+        }
+        
+        .btn-secondary:hover {
+            background: white;
+            color: var(--primary);
+        }
+        
+        .hero-image {
+            position: absolute;
+            right: 5%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 45%;
+            max-width: 750px;
+            z-index: 2;
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(-50%) rotate(0deg); }
+            50% { transform: translateY(-55%) rotate(2deg); }
+        }
+        
+        /* Services Section */
+        .services {
+            background-color: var(--light);
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 35px;
+            margin-top: 50px;
+        }
+        
+        .service-card {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .service-icon {
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gradient-primary);
+            color: white;
+            font-size: 4.5rem;
+        }
+        
+        .service-content {
+            padding: 30px;
+        }
+        
+        .service-content h3 {
+            color: var(--dark);
+        }
+        
+        /* Solutions Section */
+        .solutions {
+            background: white;
+        }
+        
+        .solutions-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .solution-item {
+            margin-bottom: 35px;
+            padding-left: 20px;
+            border-left: 3px solid var(--primary);
+        }
+        
+        .solution-item h4 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--accent);
+        }
+        
+        .solution-image {
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+        
+        .solution-image img {
+            width: 100%;
+            display: block;
+            transition: var(--transition);
+        }
+        
+        .solution-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        /* About Section */
+        .about {
+            background: var(--light);
+        }
+        
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .about-content h2 {
+            text-align: left;
+            margin-bottom: 30px;
+        }
+        
+        .about-content h2:after {
+            left: 0;
+            transform: none;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 25px;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 10px 0;
+        }
+        
+        .stat-text {
+            font-weight: 500;
+            color: var(--dark);
+        }
+        
+        .about-image {
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+        
+        .about-image img {
+            width: 100%;
+            display: block;
+        }
+        
+        /* Contact Section */
+        .contact {
+            background: var(--darker);
+            color: white;
+        }
+        
+        .contact .section-title h2 {
+            color: white;
+        }
+        
+        .contact .section-title h2:after {
+            background: var(--accent);
+        }
+        
+        .contact .section-title p {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+        }
+        
+        .contact-icon {
+            min-width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--accent);
+        }
+        
+        .contact-text h4 {
+            font-size: 1.4rem;
+            margin-bottom: 5px;
+        }
+        
+        .contact-text p, .contact-text a {
+            color: rgba(255, 255, 255, 0.75);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .contact-text a:hover {
+            color: var(--accent);
+        }
+        
+        .contact-form .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            color: white;
+            font-family: 'Inter', sans-serif;
+            font-size: 1.05rem;
+            transition: var(--transition);
+        }
+        
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.12);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.3);
+        }
+        
+        .contact-form textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .contact-form .btn {
+            background: white;
+            color: var(--primary);
+            margin-top: 10px;
+            width: 100%;
+            font-weight: 600;
+        }
+        
+        .contact-form .btn::after {
+            background: var(--accent);
+        }
+        
+        .contact-form .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        /* Footer */
+        footer {
+            background: #0a0e17;
+            color: rgba(255, 255, 255, 0.7);
+            padding: 70px 0 20px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        
+        .footer-col h3 {
+            color: white;
+            font-size: 1.6rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: var(--transition);
+            display: block;
+            padding: 5px 0;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent);
+            transform: translateX(5px);
+        }
+        
+        .footer-about p {
+            margin-bottom: 25px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            transition: var(--transition);
+            font-size: 1.1rem;
+        }
+        
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+        
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 3rem;
+            }
+            
+            h2 {
+                font-size: 2.25rem;
+            }
+            
+            .hero h1 {
+                font-size: 3.3rem;
+            }
+            
+            .solutions-container,
+            .about-container,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-image {
+                width: 60%;
+                right: 10%;
+            }
+            
+            .about-image {
+                order: -1;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+            
+            nav ul {
+                position: fixed;
+                top: 80px;
+                right: -100%;
+                width: 80%;
+                height: calc(100vh - 80px);
+                background: white;
+                flex-direction: column;
+                align-items: center;
+                padding-top: 40px;
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+                transition: var(--transition);
+                z-index: 999;
+            }
+            
+            nav ul.active {
+                right: 0;
+            }
+            
+            nav ul li {
+                margin: 15px 0;
+            }
+            
+            .hero {
+                padding-top: 150px;
+                text-align: center;
+            }
+            
+            .hero-content {
+                max-width: 100%;
+                margin: 0 auto;
+            }
+            
+            .hero p {
+                margin: 0 auto 30px;
+            }
+            
+            .hero-buttons {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            .hero-image {
+                display: none;
+            }
+            
+            .section {
+                padding: 70px 0;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.7rem;
+            }
+            
+            .hero p {
+                font-size: 1.15rem;
+            }
+            
+            .btn {
+                padding: 12px 25px;
+                font-size: 0.95rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.9rem;
+            }
+            
+            .section-title p {
+                font-size: 1.1rem;
+            }
+            
+            .service-icon {
+                height: 180px;
+                font-size: 3.5rem;
+            }
+            
+            .service-content {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <i class="fas fa-brain logo-icon"></i>
+                Omega<span class="logo-accent">Code</span>
+            </a>
+            <button class="hamburger">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav>
+                <ul>
+                    <li><a href="#home" class="active">Главная</a></li>
+                    <li><a href="#services">Услуги</a></li>
+                    <li><a href="#solutions">Решения</a></li>
+                    <li><a href="#about">О нас</a></li>
+                    <li><a href="#contact">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content animate">
+                <h1>Интеллектуальные решения для вашего бизнеса будущего</h1>
+                <p>Мы разрабатываем передовые системы искусственного интеллекта, компьютерного зрения и машинного обучения, которые трансформируют ваш бизнес и открывают новые горизонты возможностей.</p>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn">Начать проект</a>
+                    <a href="#services" class="btn btn-secondary">Наши услуги</a>
+                </div>
+            </div>
+            <div class="hero-image animate delay-1">
+                <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="50" y="50" width="700" height="500" rx="20" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+                    <circle cx="200" cy="150" r="40" fill="#4361ee" opacity="0.8"/>
+                    <circle cx="400" cy="200" r="60" fill="#4cc9f0" opacity="0.7"/>
+                    <circle cx="600" cy="150" r="35" fill="#3a0ca3" opacity="0.85"/>
+                    <rect x="150" y="300" width="500" height="200" rx="10" fill="#0f172a"/>
+                    <circle cx="300" cy="400" r="25" fill="#f72585" opacity="0.9"/>
+                    <circle cx="500" cy="400" r="25" fill="#4895ef" opacity="0.9"/>
+                    <path d="M200 450 Q400 520 600 450" stroke="#4cc9f0" stroke-width="4" fill="none" stroke-dasharray="10,5"/>
+                    <path d="M150 250 L250 250 L250 350 L150 350 Z" fill="#3a0ca3" opacity="0.6"/>
+                    <path d="M550 250 L650 250 L650 350 L550 350 Z" fill="#4361ee" opacity="0.6"/>
+                    <circle cx="400" cy="300" r="80" fill="none" stroke="#4895ef" stroke-width="3" stroke-dasharray="15,10"/>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section services" id="services">
+        <div class="container">
+            <div class="section-title animate">
+                <h2>Наши услуги</h2>
+                <p>Мы предлагаем комплексные решения в области искусственного интеллекта, адаптированные под уникальные потребности вашего бизнеса</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card animate">
+                    <div class="service-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Искусственный интеллект</h3>
+                        <p>Разработка интеллектуальных систем, способных обучаться, адаптироваться и принимать решения на основе анализа больших данных. Создаем ИИ-решения для автоматизации бизнес-процессов, прогнозной аналитики и персонализации услуг.</p>
+                    </div>
+                </div>
+                <div class="service-card animate delay-1">
+                    <div class="service-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Компьютерное зрение</h3>
+                        <p>Создание алгоритмов для анализа и интерпретации визуальной информации. Разрабатываем системы распознавания объектов, отслеживания движений, анализа изображений и видео в реальном времени для промышленности, ритейла и безопасности.</p>
+                    </div>
+                </div>
+                <div class="service-card animate delay-2">
+                    <div class="service-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Машинное обучение</h3>
+                        <p>Построение моделей машинного обучения для решения сложных бизнес-задач. Создаем системы для прогнозирования спроса, классификации данных, выявления аномалий и оптимизации процессов на основе исторических данных.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solutions Section -->
+    <section class="section solutions" id="solutions">
+        <div class="container">
+            <div class="section-title animate">
+                <h2>Наши решения</h2>
+                <p>Практическое применение технологий ИИ для решения реальных бизнес-задач в различных отраслях</p>
+            </div>
+            <div class="solutions-container">
+                <div>
+                    <div class="solution-item animate">
+                        <h4><i class="fas fa-industry"></i> Промышленность</h4>
+                        <p>Системы контроля качества продукции на конвейере с использованием компьютерного зрения, прогнозирование отказов оборудования, оптимизация логистических процессов.</p>
+                    </div>
+                    <div class="solution-item animate delay-1">
+                        <h4><i class="fas fa-shopping-cart"></i> Ритейл и торговля</h4>
+                        <p>Анализ поведения покупателей в магазинах, системы автоматической кассы, персонализированные рекомендации, управление запасами на основе прогнозирования спроса.</p>
+                    </div>
+                    <div class="solution-item animate delay-2">
+                        <h4><i class="fas fa-heartbeat"></i> Медицина и здравоохранение</h4>
+                        <p>Анализ медицинских изображений для ранней диагностики заболеваний, системы поддержки принятия решений для врачей, прогнозирование эпидемий и оптимизация работы клиник.</p>
+                    </div>
+                    <div class="solution-item animate delay-3">
+                        <h4><i class="fas fa-shield-alt"></i> Безопасность</h4>
+                        <p>Интеллектуальные системы видеонаблюдения с распознаванием лиц и подозрительного поведения, анализ угроз в реальном времени, системы контроля доступа нового поколения.</p>
+                    </div>
+                </div>
+                <div class="solution-image animate delay-4">
+                    <svg viewBox="0 0 600 450" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="600" height="450" fill="#0f172a" rx="15"/>
+                        <circle cx="150" cy="120" r="45" fill="#4361ee" opacity="0.85"/>
+                        <circle cx="300" cy="180" r="65" fill="#4895ef" opacity="0.75"/>
+                        <circle cx="450" cy="120" r="40" fill="#3a0ca3" opacity="0.9"/>
+                        <rect x="80" y="280" width="440" height="120" rx="10" fill="#1e293b"/>
+                        <circle cx="180" cy="340" r="28" fill="#f72585" opacity="0.95"/>
+                        <circle cx="300" cy="340" r="28" fill="#4cc9f0" opacity="0.95"/>
+                        <circle cx="420" cy="340" r="28" fill="#4361ee" opacity="0.95"/>
+                        <path d="M120 220 Q300 260 480 220" stroke="#4cc9f0" stroke-width="3" fill="none" stroke-dasharray="8,4"/>
+                        <path d="M100 150 L200 150 L200 250 L100 250 Z" fill="#3a0ca3" opacity="0.7"/>
+                        <path d="M400 150 L500 150 L500 250 L400 250 Z" fill="#4895ef" opacity="0.7"/>
+                        <circle cx="300" cy="200" r="70" fill="none" stroke="#4cc9f0" stroke-width="2.5" stroke-dasharray="12,6"/>
+                        <circle cx="300" cy="200" r="95" fill="none" stroke="#4361ee" stroke-width="1.5" stroke-dasharray="5,5"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section about" id="about">
+        <div class="container">
+            <div class="about-container">
+                <div class="about-content animate">
+                    <h2>О компании</h2>
+                    <p>Omegacode — команда экспертов в области искусственного интеллекта и машинного обучения с 2018 года. Мы объединяем глубокие технические знания с пониманием бизнес-процессов, чтобы создавать решения, которые приносят реальную пользу нашим клиентам.</p>
+                    <p>Наша миссия — сделать технологии ИИ доступными и эффективными для бизнеса любого масштаба. Мы верим, что интеллектуальные системы должны не только решать текущие задачи, но и открывать новые возможности для роста и развития.</p>
+                    <p>Мы работаем по гибкой методологии разработки, что позволяет нам быстро адаптироваться к изменяющимся требованиям проекта и гарантировать высокое качество конечного продукта.</p>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-item animate">
+                            <div class="stat-number">150+</div>
+                            <div class="stat-text">Завершенных проектов</div>
+                        </div>
+                        <div class="stat-item animate delay-1">
+                            <div class="stat-number">85%</div>
+                            <div class="stat-text">Клиентов вернулись к нам</div>
+                        </div>
+                        <div class="stat-item animate delay-2">
+                            <div class="stat-number">45+</div>
+                            <div class="stat-text">Экспертов в команде</div>
+                        </div>
+                        <div class="stat-item animate delay-3">
+                            <div class="stat-number">5</div>
+                            <div class="stat-text">Отраслей специализации</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image animate delay-4">
+                    <svg viewBox="0 0 600 500" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="600" height="500" fill="#0f172a" rx="15"/>
+                        <circle cx="300" cy="180" r="100" fill="#1e293b"/>
+                        <circle cx="300" cy="180" r="85" fill="#334155"/>
+                        <circle cx="300" cy="180" r="70" fill="#475569"/>
+                        <circle cx="300" cy="180" r="55" fill="#4361ee" opacity="0.9"/>
+                        <circle cx="300" cy="180" r="40" fill="#3a0ca3" opacity="0.95"/>
+                        <circle cx="300" cy="180" r="25" fill="#4895ef" opacity="0.95"/>
+                        
+                        <rect x="100" y="320" width="400" height="120" rx="10" fill="#1e293b"/>
+                        <circle cx="180" cy="380" r="30" fill="#f72585" opacity="0.9"/>
+                        <circle cx="300" cy="380" r="30" fill="#4cc9f0" opacity="0.9"/>
+                        <circle cx="420" cy="380" r="30" fill="#4361ee" opacity="0.9"/>
+                        
+                        <path d="M150 250 Q300 280 450 250" stroke="#4cc9f0" stroke-width="4" fill="none" stroke-dasharray="10,5"/>
+                        <path d="M120 220 L180 220 L180 280 L120 280 Z" fill="#3a0ca3" opacity="0.7"/>
+                        <path d="M420 220 L480 220 L480 280 L420 280 Z" fill="#4895ef" opacity="0.7"/>
+                        
+                        <circle cx="220" cy="140" r="15" fill="#4cc9f0" opacity="0.8"/>
+                        <circle cx="380" cy="140" r="15" fill="#f72585" opacity="0.8"/>
+                        <circle cx="220" cy="220" r="12" fill="#4895ef" opacity="0.85"/>
+                        <circle cx="380" cy="220" r="12" fill="#4361ee" opacity="0.85"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact" id="contact">
+        <div class="container">
+            <div class="section-title animate">
+                <h2>Свяжитесь с нами</h2>
+                <p>Готовы начать ваш проект? Свяжитесь с нами сегодня, и наша команда экспертов поможет вам найти оптимальное решение для ваших задач</p>
+            </div>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="contact-item animate">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>Наш адрес</h4>
+                            <p>г. Уфа, ул.Архитектора Рехмукова, д.5 , офис 79</p>
+                        </div>
+                    </div>
+                    <div class="contact-item animate delay-1">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>Телефон</h4>
+                            <p><a href="tel:+74951234567">+7 (996) 952-77-72</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-item animate delay-2">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>Email</h4>
+                            <p><a href="mailto:sharipov-ruslan88@mail.ru">sharipov-ruslan88@mail.ru</a></p>
+                            <p><a href="mailto:"></a></p>
+                        </div>
+                    </div>
+                    <div class="contact-item animate delay-3">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>Режим работы</h4>
+                            <p>Пн-Пт: 9:00 - 19:00</p>
+                            <p>Сб-Вс: выходные дни</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form animate delay-4">
+                    <form>
+                        <div class="form-group">
+                            <input type="text" placeholder="Ваше имя *" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="Email *" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" placeholder="Телефон">
+                        </div>
+                        <div class="form-group">
+                            <textarea placeholder="Сообщение *" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Отправить сообщение</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col footer-about">
+                    <h3>Omegacode</h3>
+                    <p>Мы создаем инновационные решения в области искусственного интеллекта, компьютерного зрения и машинного обучения, которые помогают бизнесу достигать новых высот и оставаться на передовой технологий.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-vk"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Услуги</h3>
+                    <ul class="footer-links">
+                        <li><a href="ai.html">Искусственный интеллект</a></li>
+                        <li><a href="computer-vision.html">Компьютерное зрение</a></li>
+                        <li><a href="machine-learning.html">Машинное обучение</a></li>
+                        <li><a href="nlp.html">NLP решения</a></li>
+                        <li><a href="analytics.html">Аналитика данных</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Решения</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Промышленность</a></li>
+                        <li><a href="#">Ритейл и торговля</a></li>
+                        <li><a href="#">Медицина</a></li>
+                        <li><a href="#">Финансовые услуги</a></li>
+                        <li><a href="#">Безопасность</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Компания</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">О нас</a></li>
+                        <li><a href="#">Кейсы</a></li>
+                        <li><a href="#">Контакты</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2026 Omegacode. Все права защищены. Разработка программного обеспечения в области ИИ, компьютерного зрения и машинного обучения.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+        
+        // Mobile menu toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('nav ul');
+        
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            hamburger.innerHTML = navMenu.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('nav ul li a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                hamburger.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Animation on scroll
+        const animateElements = document.querySelectorAll('.animate');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        animateElements.forEach(element => {
+            element.style.opacity = 0;
+            element.style.transform = 'translateY(20px)';
+            element.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(element);
+        });
+    </script>
+</body>
+</html>
