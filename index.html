@@ -6,6 +6,7 @@
     <title>Omegacode | Разработка ИИ решений, компьютерное зрение и машинное обучение</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
     <style>
         :root {
             --primary: #4361ee;
@@ -97,7 +98,7 @@
         
         .section-title {
             text-align: center;
-            margin-bottom: 70px;
+            margin-bottom: 60px;
         }
         
         .section-title h2 {
@@ -121,12 +122,7 @@
             z-index: 1000;
             padding: 20px 0;
             transition: var(--transition);
-        }
-        
-        header.scrolled {
-            background: rgba(255, 255, 255, 0.95);
-            box-shadow: var(--shadow);
-            padding: 12px 0;
+            background: transparent;
         }
         
         .header-container {
@@ -150,11 +146,11 @@
             font-size: 2rem;
         }
         
-        .logo span {
-            color: var(--dark);
+        header .logo span {
+            color: white;
         }
         
-        .logo-accent {
+        header .logo-accent {
             color: var(--accent);
         }
         
@@ -169,7 +165,7 @@
         
         nav ul li a {
             text-decoration: none;
-            color: var(--dark);
+            color: white;
             font-weight: 500;
             font-size: 1.05rem;
             transition: var(--transition);
@@ -203,11 +199,33 @@
             background: none;
             border: none;
             font-size: 1.5rem;
-            color: var(--dark);
+            color: white;
             cursor: pointer;
         }
         
-        /* Hero Section */
+        header.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: var(--shadow);
+            padding: 12px 0;
+        }
+        
+        header.scrolled .logo span {
+            color: var(--dark);
+        }
+        
+        header.scrolled nav ul li a {
+            color: var(--dark);
+        }
+        
+        header.scrolled nav ul li a:hover,
+        header.scrolled nav ul li a.active {
+            color: var(--primary);
+        }
+        
+        header.scrolled .hamburger {
+            color: var(--dark);
+        }
+        
         .hero {
             background: var(--darker);
             color: white;
@@ -215,6 +233,9 @@
             padding-bottom: 100px;
             position: relative;
             overflow: hidden;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
         }
         
         .hero::before {
@@ -316,76 +337,154 @@
             border: 2px solid white;
             color: white;
         }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
         
         .btn-secondary::after {
             background: var(--primary);
         }
+
         
-        .btn-secondary:hover {
-            background: white;
-            color: var(--primary);
-        }
-        
-        .hero-image {
-            position: absolute;
-            right: 5%;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 45%;
-            max-width: 750px;
-            z-index: 2;
-            animation: float 8s ease-in-out infinite;
-        }
+.hero-image {
+    position: absolute;
+    right: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 45%;
+    max-width: 750px;
+    min-width: 300px;
+    z-index: 2;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.hero-image.loaded {
+    opacity: 1;
+}
+
+.hero-image svg {
+    width: 100%;
+    height: auto;
+    display: block;
+}
         
         @keyframes float {
             0%, 100% { transform: translateY(-50%) rotate(0deg); }
             50% { transform: translateY(-55%) rotate(2deg); }
         }
         
-        /* Services Section */
-        .services {
+        .services-slider {
             background-color: var(--light);
+            padding: 100px 0 120px;
+            position: relative;
         }
-        
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 35px;
-            margin-top: 50px;
+
+        .services-slider .container {
+            overflow: hidden;
+            position: relative;
         }
-        
-        .service-card {
+
+        .swiper {
+            padding: 20px 0 50px;
+            overflow: visible;
+        }
+
+        .service-slide {
             background: white;
             border-radius: var(--border-radius);
             overflow: hidden;
             box-shadow: var(--shadow);
             transition: var(--transition);
+            height: auto;
+            cursor: pointer;
+            text-decoration: none;
+            display: block;
+            color: inherit;
         }
-        
-        .service-card:hover {
+
+        .service-slide:hover {
             transform: translateY(-10px);
             box-shadow: var(--shadow-hover);
         }
-        
-        .service-icon {
-            height: 220px;
+
+        .service-slide .service-icon {
+            height: 200px;
             display: flex;
             align-items: center;
             justify-content: center;
             background: var(--gradient-primary);
             color: white;
-            font-size: 4.5rem;
+            font-size: 4rem;
         }
-        
-        .service-content {
+
+        .service-slide .service-content {
             padding: 30px;
         }
-        
-        .service-content h3 {
+
+        .service-slide .service-content h3 {
             color: var(--dark);
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .service-slide .service-content p {
+            color: #555;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .swiper-pagination-bullet {
+            background: var(--primary);
+        }
+        .slider-nav {
+            position: absolute;
+            top: 65%;
+            transform: translateY(-50%);
+            width: 44px;
+            height: 44px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: var(--transition);
+        }
+
+        .slider-nav:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .slider-nav-prev {
+            left: 10px;
+        }
+
+        .slider-nav-next {
+            right: 10px;
+        }
+
+        @media (min-width: 992px) {
+            .slider-nav-prev {
+                left: -30;
+            }
+            .slider-nav-next {
+                right: -30;
+            }
+        }
+        .swiper-button-next,
+        .swiper-button-prev {
+            display: none;
         }
         
-        /* Solutions Section */
         .solutions {
             background: white;
         }
@@ -416,17 +515,6 @@
             position: relative;
         }
         
-        .solution-image img {
-            width: 100%;
-            display: block;
-            transition: var(--transition);
-        }
-        
-        .solution-image:hover img {
-            transform: scale(1.05);
-        }
-        
-        /* About Section */
         .about {
             background: var(--light);
         }
@@ -482,12 +570,7 @@
             position: relative;
         }
         
-        .about-image img {
-            width: 100%;
-            display: block;
-        }
-        
-        /* Contact Section */
+
         .contact {
             background: var(--darker);
             color: white;
@@ -574,46 +657,90 @@
             box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.3);
         }
         
+        #formStatus {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: white;
+        }
+        
         .contact-form textarea {
             min-height: 150px;
             resize: vertical;
         }
         
         .contact-form .btn {
-            background: white;
-            color: var(--primary);
+            background: var(--primary);
+            color: white;
             margin-top: 10px;
             width: 100%;
             font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
         }
-        
+
         .contact-form .btn::after {
-            background: var(--accent);
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--accent-dark);
+            z-index: -1;
+            transition: var(--transition);
+            transform: scaleX(0);
+            transform-origin: left;
         }
-        
+
+        .contact-form .btn:hover::after {
+            transform: scaleX(1);
+        }
+
         .contact-form .btn:hover {
             transform: translateY(-3px);
             box-shadow: var(--shadow-hover);
         }
         
-        /* Footer */
+        .contact-form .btn.success-mode {
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            cursor: default;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .contact-form .btn.success-mode::after {
+            display: none;
+        }
+
+        .contact-form .btn.success-mode:hover {
+            transform: none;
+            box-shadow: none;
+        }
+        
         footer {
             background: #0a0e17;
             color: rgba(255, 255, 255, 0.7);
-            padding: 70px 0 20px;
+            padding: 60px 0 20px;
         }
         
         .footer-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             gap: 40px;
-            margin-bottom: 50px;
+            margin-bottom: 40px;
         }
         
         .footer-col h3 {
             color: white;
-            font-size: 1.6rem;
-            margin-bottom: 25px;
+            font-size: 1.4rem;
+            margin-bottom: 20px;
             position: relative;
             padding-bottom: 10px;
         }
@@ -651,7 +778,9 @@
         }
         
         .footer-about p {
-            margin-bottom: 25px;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.8);
         }
         
         .social-links {
@@ -670,7 +799,7 @@
             background: rgba(255, 255, 255, 0.1);
             color: white;
             transition: var(--transition);
-            font-size: 1.1rem;
+            font-size: 1.2rem;
         }
         
         .social-links a:hover {
@@ -682,11 +811,11 @@
             text-align: center;
             padding-top: 25px;
             border-top: 1px solid rgba(255, 255, 255, 0.1);
-            font-size: 0.95rem;
-            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.5);
         }
         
-        /* Animations */
+
         @keyframes fadeInUp {
             from {
                 opacity: 0;
@@ -707,41 +836,22 @@
         .delay-3 { animation-delay: 0.3s; }
         .delay-4 { animation-delay: 0.4s; }
         
-        /* Responsive Design */
+
         @media (max-width: 992px) {
-            h1 {
-                font-size: 3rem;
-            }
-            
-            h2 {
-                font-size: 2.25rem;
-            }
-            
-            .hero h1 {
-                font-size: 3.3rem;
-            }
-            
+            h1 { font-size: 3rem; }
+            h2 { font-size: 2.25rem; }
+            .hero h1 { font-size: 3.3rem; }
             .solutions-container,
             .about-container,
             .contact-container {
                 grid-template-columns: 1fr;
             }
-            
-            .hero-image {
-                width: 60%;
-                right: 10%;
-            }
-            
-            .about-image {
-                order: -1;
-            }
+            .hero-image { display: none; }
+            .about-image { order: -1; }
         }
         
         @media (max-width: 768px) {
-            .hamburger {
-                display: block;
-            }
-            
+            .hamburger { display: block; }
             nav ul {
                 position: fixed;
                 top: 80px;
@@ -756,85 +866,23 @@
                 transition: var(--transition);
                 z-index: 999;
             }
-            
-            nav ul.active {
-                right: 0;
-            }
-            
-            nav ul li {
-                margin: 15px 0;
-            }
-            
-            .hero {
-                padding-top: 150px;
-                text-align: center;
-            }
-            
-            .hero-content {
-                max-width: 100%;
-                margin: 0 auto;
-            }
-            
-            .hero p {
-                margin: 0 auto 30px;
-            }
-            
-            .hero-buttons {
-                justify-content: center;
-                flex-wrap: wrap;
-            }
-            
-            .hero-image {
-                display: none;
-            }
-            
-            .section {
-                padding: 70px 0;
-            }
-            
-            .stats-grid {
-                grid-template-columns: 1fr;
-            }
+            nav ul.active { right: 0; }
+            nav ul li { margin: 15px 0; }
+            .hero { padding-top: 150px; text-align: center; }
+            .hero-content { max-width: 100%; margin: 0 auto; }
+            .hero p { margin: 0 auto 30px; }
+            .hero-buttons { justify-content: center; flex-wrap: wrap; }
+            .section { padding: 60px 0; }
+            .stats-grid { grid-template-columns: 1fr; }
         }
         
         @media (max-width: 480px) {
-            h1 {
-                font-size: 2.5rem;
-            }
-            
-            h2 {
-                font-size: 2rem;
-            }
-            
-            .hero h1 {
-                font-size: 2.7rem;
-            }
-            
-            .hero p {
-                font-size: 1.15rem;
-            }
-            
-            .btn {
-                padding: 12px 25px;
-                font-size: 0.95rem;
-            }
-            
-            .section-title h2 {
-                font-size: 1.9rem;
-            }
-            
-            .section-title p {
-                font-size: 1.1rem;
-            }
-            
-            .service-icon {
-                height: 180px;
-                font-size: 3.5rem;
-            }
-            
-            .service-content {
-                padding: 25px;
-            }
+            h1 { font-size: 2.5rem; }
+            .hero h1 { font-size: 2.7rem; }
+            .hero p { font-size: 1.15rem; }
+            .btn { padding: 12px 25px; font-size: 0.95rem; }
+            .service-slide .service-icon { height: 160px; font-size: 3rem; }
+            .service-slide .service-content { padding: 20px; }
         }
     </style>
 </head>
@@ -861,7 +909,7 @@
         </div>
     </header>
 
-    <!-- Hero Section -->
+
     <section class="hero" id="home">
         <div class="container">
             <div class="hero-content animate">
@@ -890,46 +938,71 @@
         </div>
     </section>
 
-    <!-- Services Section -->
-    <section class="section services" id="services">
+    <section class="services-slider" id="services">
         <div class="container">
             <div class="section-title animate">
                 <h2>Наши услуги</h2>
                 <p>Мы предлагаем комплексные решения в области искусственного интеллекта, адаптированные под уникальные потребности вашего бизнеса</p>
             </div>
-            <div class="services-grid">
-                <div class="service-card animate">
-                    <div class="service-icon">
-                        <i class="fas fa-robot"></i>
-                    </div>
-                    <div class="service-content">
-                        <h3>Искусственный интеллект</h3>
-                        <p>Разработка интеллектуальных систем, способных обучаться, адаптироваться и принимать решения на основе анализа больших данных. Создаем ИИ-решения для автоматизации бизнес-процессов, прогнозной аналитики и персонализации услуг.</p>
-                    </div>
+            <div class="swiper servicesSwiper">
+                <div class="swiper-wrapper">
+                    <a href="ai.html" class="swiper-slide service-slide">
+                        <div class="service-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="service-content">
+                            <h3>Искусственный интеллект</h3>
+                            <p>Разработка интеллектуальных систем, способных обучаться, адаптироваться и принимать решения на основе анализа больших данных. Создаем ИИ-решения для автоматизации бизнес-процессов, прогнозной аналитики и персонализации услуг.</p>
+                        </div>
+                    </a>
+                    <a href="computer-vision.html" class="swiper-slide service-slide">
+                        <div class="service-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <div class="service-content">
+                            <h3>Компьютерное зрение</h3>
+                            <p>Создание алгоритмов для анализа и интерпретации визуальной информации. Разрабатываем системы распознавания объектов, отслеживания движений, анализа изображений и видео в реальном времени для промышленности, ритейла и безопасности.</p>
+                        </div>
+                    </a>
+                    <a href="machine-learning.html" class="swiper-slide service-slide">
+                        <div class="service-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <div class="service-content">
+                            <h3>Машинное обучение</h3>
+                            <p>Построение моделей машинного обучения для решения сложных бизнес-задач. Создаем системы для прогнозирования спроса, классификации данных, выявления аномалий и оптимизации процессов на основе исторических данных.</p>
+                        </div>
+                    </a>
+                    <a href="nlp.html" class="swiper-slide service-slide">
+                        <div class="service-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <div class="service-content">
+                            <h3>NLP решения</h3>
+                            <p>Чат-боты, анализ тональности текста, автоматическая обработка документов и извлечение ключевой информации из неструктурированных данных. Создаем системы понимания естественного языка.</p>
+                        </div>
+                    </a>
+                    <a href="analytics.html" class="swiper-slide service-slide">
+                        <div class="service-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="service-content">
+                            <h3>Аналитика данных</h3>
+                            <p>Обработка и анализ больших объемов данных с выявлением скрытых закономерностей, аномалий и бизнес-инсайтов для принятия стратегических решений. Визуализация и дашборды.</p>
+                        </div>
+                    </a>
                 </div>
-                <div class="service-card animate delay-1">
-                    <div class="service-icon">
-                        <i class="fas fa-eye"></i>
-                    </div>
-                    <div class="service-content">
-                        <h3>Компьютерное зрение</h3>
-                        <p>Создание алгоритмов для анализа и интерпретации визуальной информации. Разрабатываем системы распознавания объектов, отслеживания движений, анализа изображений и видео в реальном времени для промышленности, ритейла и безопасности.</p>
-                    </div>
-                </div>
-                <div class="service-card animate delay-2">
-                    <div class="service-icon">
-                        <i class="fas fa-brain"></i>
-                    </div>
-                    <div class="service-content">
-                        <h3>Машинное обучение</h3>
-                        <p>Построение моделей машинного обучения для решения сложных бизнес-задач. Создаем системы для прогнозирования спроса, классификации данных, выявления аномалий и оптимизации процессов на основе исторических данных.</p>
-                    </div>
-                </div>
+                <div class="swiper-pagination"></div>
+            </div>
+            <div class="slider-nav slider-nav-prev">
+                <i class="fas fa-chevron-left"></i>
+            </div>
+            <div class="slider-nav slider-nav-next">
+                <i class="fas fa-chevron-right"></i>
             </div>
         </div>
     </section>
 
-    <!-- Solutions Section -->
     <section class="section solutions" id="solutions">
         <div class="container">
             <div class="section-title animate">
@@ -976,7 +1049,6 @@
         </div>
     </section>
 
-    <!-- About Section -->
     <section class="section about" id="about">
         <div class="container">
             <div class="about-container">
@@ -1034,7 +1106,6 @@
         </div>
     </section>
 
-    <!-- Contact Section -->
     <section class="section contact" id="contact">
         <div class="container">
             <div class="section-title animate">
@@ -1068,7 +1139,6 @@
                         <div class="contact-text">
                             <h4>Email</h4>
                             <p><a href="mailto:sharipov-ruslan88@mail.ru">sharipov-ruslan88@mail.ru</a></p>
-                            <p><a href="mailto:"></a></p>
                         </div>
                     </div>
                     <div class="contact-item animate delay-3">
@@ -1083,27 +1153,28 @@
                     </div>
                 </div>
                 <div class="contact-form animate delay-4">
-                    <form>
+                    <form id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+                        <input type="hidden" name="access_key" value="27c95a5b-62a1-4b82-b52a-cce58135bc22">
                         <div class="form-group">
-                            <input type="text" placeholder="Ваше имя *" required>
+                            <input type="text" name="name" id="name" placeholder="Ваше имя *" required>
                         </div>
                         <div class="form-group">
-                            <input type="email" placeholder="Email *" required>
+                            <input type="email" name="email" id="email" placeholder="Email *" required>
                         </div>
                         <div class="form-group">
-                            <input type="tel" placeholder="Телефон">
+                            <input type="tel" name="phone" id="phone" placeholder="Телефон">
                         </div>
                         <div class="form-group">
-                            <textarea placeholder="Сообщение *" required></textarea>
+                            <textarea name="message" id="message" placeholder="Сообщение *" required></textarea>
                         </div>
-                        <button type="submit" class="btn">Отправить сообщение</button>
+                        <button type="submit" class="btn" id="submitBtn">Отправить сообщение</button>
+                        <div id="formStatus" style="margin-top: 15px; text-align: center;"></div>
                     </form>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Footer -->
     <footer>
         <div class="container">
             <div class="footer-grid">
@@ -1111,10 +1182,7 @@
                     <h3>Omegacode</h3>
                     <p>Мы создаем инновационные решения в области искусственного интеллекта, компьютерного зрения и машинного обучения, которые помогают бизнесу достигать новых высот и оставаться на передовой технологий.</p>
                     <div class="social-links">
-                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
-                        <a href="#"><i class="fab fa-github"></i></a>
-                        <a href="#"><i class="fab fa-telegram"></i></a>
-                        <a href="#"><i class="fab fa-vk"></i></a>
+                        <a href="https://t.me/infokouch" target="_blank"><i class="fab fa-telegram"></i></a>
                     </div>
                 </div>
                 <div class="footer-col">
@@ -1128,21 +1196,11 @@
                     </ul>
                 </div>
                 <div class="footer-col">
-                    <h3>Решения</h3>
+                    <h3>Контакты</h3>
                     <ul class="footer-links">
-                        <li><a href="#">Промышленность</a></li>
-                        <li><a href="#">Ритейл и торговля</a></li>
-                        <li><a href="#">Медицина</a></li>
-                        <li><a href="#">Финансовые услуги</a></li>
-                        <li><a href="#">Безопасность</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h3>Компания</h3>
-                    <ul class="footer-links">
-                        <li><a href="#">О нас</a></li>
-                        <li><a href="#">Кейсы</a></li>
-                        <li><a href="#">Контакты</a></li>
+                        <li><a href="#contact">Связаться с нами</a></li>
+                        <li><a href="mailto:sharipov-ruslan88@mail.ru">sharipov-ruslan88@mail.ru</a></li>
+                        <li><a href="tel:+79969527772">+7 (996) 952-77-72</a></li>
                     </ul>
                 </div>
             </div>
@@ -1152,8 +1210,35 @@
         </div>
     </footer>
 
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <script>
-        // Header scroll effect
+        const swiper = new Swiper('.servicesSwiper', {
+            slidesPerView: 1,
+            spaceBetween: 30,
+            loop: true,
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            navigation: false, // отключаем стандартные стрелки
+            breakpoints: {
+                640: {
+                    slidesPerView: 2,
+                },
+                1024: {
+                    slidesPerView: 3,
+                },
+            }
+        });
+
+        document.querySelector('.slider-nav-prev').addEventListener('click', () => {
+            swiper.slidePrev();
+        });
+        document.querySelector('.slider-nav-next').addEventListener('click', () => {
+            swiper.slideNext();
+        });
+
+
         window.addEventListener('scroll', function() {
             const header = document.querySelector('header');
             if (window.scrollY > 100) {
@@ -1163,7 +1248,7 @@
             }
         });
         
-        // Mobile menu toggle
+
         const hamburger = document.querySelector('.hamburger');
         const navMenu = document.querySelector('nav ul');
         
@@ -1174,7 +1259,6 @@
                 : '<i class="fas fa-bars"></i>';
         });
         
-        // Close mobile menu when clicking a link
         document.querySelectorAll('nav ul li a').forEach(link => {
             link.addEventListener('click', () => {
                 navMenu.classList.remove('active');
@@ -1182,7 +1266,7 @@
             });
         });
         
-        // Smooth scrolling for anchor links
+
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function(e) {
                 e.preventDefault();
@@ -1198,10 +1282,8 @@
                 }
             });
         });
-        
-        // Animation on scroll
+
         const animateElements = document.querySelectorAll('.animate');
-        
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
@@ -1217,6 +1299,49 @@
             element.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
             observer.observe(element);
         });
+
+
+        const contactForm = document.getElementById('contactForm');
+        const formStatus = document.getElementById('formStatus');
+        const submitBtn = contactForm.querySelector('.btn');
+
+        contactForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            submitBtn.disabled = true;
+            submitBtn.classList.add('success-mode');
+            submitBtn.textContent = 'Сообщение доставлено!';
+            
+            const formData = new FormData(contactForm);
+            
+            try {
+                const response = await fetch('https://api.web3forms.com/submit', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    formStatus.innerHTML = '';
+                    contactForm.reset();
+                } else {
+                    submitBtn.disabled = false;
+                    submitBtn.classList.remove('success-mode');
+                    submitBtn.textContent = 'Отправить сообщение';
+                    formStatus.innerHTML = '<span style="color: #f72585;">❌ Ошибка. Попробуйте позже.</span>';
+                    setTimeout(() => { formStatus.innerHTML = ''; }, 3000);
+                }
+            } catch (error) {
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('success-mode');
+                submitBtn.textContent = 'Отправить сообщение';
+                formStatus.innerHTML = '<span style="color: #f72585;">❌ Ошибка соединения.</span>';
+                setTimeout(() => { formStatus.innerHTML = ''; }, 3000);
+            }
+        });
+
+        document.getElementById('whatsappLink').href = 'https://wa.me/79969527772';
     </script>
 </body>
 </html>

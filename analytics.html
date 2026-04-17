@@ -118,7 +118,6 @@
             margin: 25px auto 0;
         }
         
-        /* Canvas Background */
         .canvas-wrapper {
             position: fixed;
             top: 0;
@@ -150,7 +149,7 @@
             z-index: 1;
         }
         
-        /* Header */
+
         header {
             position: fixed;
             top: 0;
@@ -247,7 +246,7 @@
             cursor: pointer;
         }
         
-        /* Hero */
+
         .hero {
             padding-top: 180px;
             padding-bottom: 80px;
@@ -342,7 +341,7 @@
             box-shadow: var(--shadow-hover);
         }
         
-        /* Cards */
+
         .cards-section {
             background: transparent;
             position: relative;
@@ -395,7 +394,7 @@
             flex: 1;
         }
         
-        /* Process steps */
+
         .process-section {
             background: rgba(0, 0, 0, 0.3);
             backdrop-filter: blur(5px);
@@ -448,7 +447,7 @@
             margin-bottom: 0;
         }
         
-        /* Tech stack */
+
         .tech-section {
             background: transparent;
             position: relative;
@@ -486,7 +485,7 @@
             font-size: 1.1rem;
         }
         
-        /* Footer */
+
         footer {
             background: rgba(10, 14, 23, 0.95);
             backdrop-filter: blur(10px);
@@ -830,56 +829,44 @@
     </section>
 </main>
 
-<footer>
-    <div class="container">
-        <div class="footer-grid">
-            <div class="footer-col footer-about">
-                <h3>Omegacode</h3>
-                <p>Мы создаем инновационные решения в области искусственного интеллекта, компьютерного зрения и машинного обучения.</p>
-                <div class="social-links">
-                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
-                    <a href="#"><i class="fab fa-github"></i></a>
-                    <a href="#"><i class="fab fa-telegram"></i></a>
-                    <a href="#"><i class="fab fa-vk"></i></a>
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col footer-about">
+                    <h3>Omegacode</h3>
+                    <p>Мы создаем инновационные решения в области искусственного интеллекта, компьютерного зрения и машинного обучения, которые помогают бизнесу достигать новых высот и оставаться на передовой технологий.</p>
+                    <div class="social-links">
+                        <a href="https://t.me/infokouch" target="_blank"><i class="fab fa-telegram"></i></a>
+                    </div>
                 </div>
-            </div>
-            <div class="footer-col">
-                <h3>Услуги</h3>
+                <div class="footer-col">
+                    <h3>Услуги</h3>
+                    <ul class="footer-links">
+                        <li><a href="ai.html">Искусственный интеллект</a></li>
+                        <li><a href="computer-vision.html">Компьютерное зрение</a></li>
+                        <li><a href="machine-learning.html">Машинное обучение</a></li>
+                        <li><a href="nlp.html">NLP решения</a></li>
+                        <li><a href="analytics.html">Аналитика данных</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                <h3>Контакты</h3>
                 <ul class="footer-links">
-                    <li><a href="ai.html">Искусственный интеллект</a></li>
-                    <li><a href="computer-vision.html">Компьютерное зрение</a></li>
-                    <li><a href="machine-learning.html">Машинное обучение</a></li>
-                    <li><a href="nlp.html">NLP решения</a></li>
-                    <li><a href="analytics.html">Аналитика данных</a></li>
+                    <li><a href="index.html#contact">Связаться с нами</a></li>
+                    <li><a href="mailto:sharipov-ruslan88@mail.ru">sharipov-ruslan88@mail.ru</a></li>
+                    <li><a href="tel:+79969527772">+7 (996) 952-77-72</a></li>
                 </ul>
             </div>
-            <div class="footer-col">
-                <h3>Решения</h3>
-                <ul class="footer-links">
-                    <li><a href="#">Промышленность</a></li>
-                    <li><a href="#">Ритейл и торговля</a></li>
-                    <li><a href="#">Медицина</a></li>
-                    <li><a href="#">Финансы</a></li>
-                    <li><a href="#">Безопасность</a></li>
-                </ul>
             </div>
-            <div class="footer-col">
-                <h3>Компания</h3>
-                <ul class="footer-links">
-                    <li><a href="index.html#about">О нас</a></li>
-                    <li><a href="#">Кейсы</a></li>
-                    <li><a href="index.html#contact">Контакты</a></li>
-                </ul>
+            <div class="copyright">
+                <p>&copy; 2026 Omegacode. Все права защищены. Разработка программного обеспечения в области ИИ, компьютерного зрения и машинного обучения.</p>
             </div>
         </div>
-        <div class="copyright">
-            <p>&copy; 2026 Omegacode. Все права защищены. Разработка решений для аналитики данных.</p>
-        </div>
-    </div>
-</footer>
+    </footer>
+
 
 <script>
-    // ==================== НЕЙРОННАЯ АНИМАЦИЯ ====================
+
     (function() {
         var c = document.getElementById('c'),
             w = c.width = window.innerWidth,
@@ -1202,7 +1189,6 @@
         init();
     })();
     
-    // Header scroll
     window.addEventListener('scroll', function() {
         const header = document.querySelector('header');
         if (window.scrollY > 100) {
@@ -1212,7 +1198,7 @@
         }
     });
     
-    // Mobile menu
+
     const hamburger = document.querySelector('.hamburger');
     const navMenu = document.querySelector('nav ul');
     
@@ -1232,7 +1218,7 @@
         });
     });
     
-    // Smooth scroll
+
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function(e) {
             e.preventDefault();
@@ -1248,7 +1234,7 @@
         });
     });
     
-    // Animation on scroll
+
     const animateElements = document.querySelectorAll('.animate');
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
